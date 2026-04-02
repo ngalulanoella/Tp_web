@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gestion des étudiants</title>
+
+<style>
+body {
+  font-family: Arial;
+  background-color: #f4f4f4;
+  margin: 0;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  padding: 20px;
+}
+
+.active {
+  display: block;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  margin: 30px auto;
+  width: 300px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px gray;
+}
+
+input {
+  width: 90%;
+  padding: 8px;
+  margin: 5px;
+}
+
+button {
+  padding: 8px 12px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+a {
+  display: block;
+  margin: 10px;
+  color: blue;
+  cursor: pointer;
+}
+
+table {
+  margin: auto;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- PAGE CONNEXION -->
+<div id="login" class="page active">
+  <div class="container">
+    <h2>Connexion</h2>
+
+    <form>
+      <input type="text" placeholder="Nom utilisateur" required><br>
+      <input type="password" placeholder="Mot de passe" required><br>
+      <button type="button" onclick="showPage('accueil')">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<!-- PAGE ACCUEIL -->
+<div id="accueil" class="page">
+  <div class="container">
+    <h1>Bienvenue</h1>
+
+    <a onclick="showPage('inscription')">Inscription des étudiants</a>
+    <a onclick="showPage('liste')">Liste des étudiants</a>
+    <a onclick="showPage('login')">Déconnexion</a>
+  </div>
+</div>
+
+<!-- PAGE INSCRIPTION -->
+<div id="inscription" class="page">
+  <div class="container">
+    <h2>Inscription</h2>
+
+    <input type="text" placeholder="Nom"><br>
+    <input type="text" placeholder="Prénom"><br>
+    <input type="text" placeholder="Matricule"><br>
+
+    <button>Enregistrer</button>
+    <button>Modifier</button>
+    <button>Supprimer</button>
+    <button>Rechercher</button>
+
+    <br>
+    <a onclick="showPage('accueil')">Retour</a>
+  </div>
+</div>
+
+<!-- PAGE LISTE -->
+<div id="liste" class="page">
+  <div class="container">
+    <h2>Liste des étudiants</h2>
+
+    <table>
+      <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Matricule</th>
+      </tr>
+      <tr>
+        <td>Jean</td>
+        <td>Paul</td>
+        <td>001</td>
+      </tr>
+      <tr>
+        <td>Alice</td>
+        <td>Marie</td>
+        <td>002</td>
+      </tr>
+    </table>
+
+    <br>
+    <a onclick="showPage('accueil')">Retour</a>
+  </div>
+</div>
+
+<script>
+function showPage(pageId) {
+  let pages = document.querySelectorAll('.page');
+  pages.forEach(p => p.classList.remove('active'));
+
+  document.getElementById(pageId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
